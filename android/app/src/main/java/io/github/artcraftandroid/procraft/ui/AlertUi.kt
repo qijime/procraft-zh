@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -122,9 +121,10 @@ fun <T : Any> Alert(
             val need = AlertButtonWidth * buttons + AlertButtonGap * (buttons - 1) + AlertSide * 2
             val measurer = androidx.compose.ui.text.rememberTextMeasurer()
             val density = androidx.compose.ui.platform.LocalDensity.current
-            val said = message(kept)
+            // measured as it will be shown, in Chinese, so the panel is the width of the words on it
+            val said = zh(message(kept))
             val titled = with(density) {
-                measurer.measure(title(kept), androidx.compose.ui.text.TextStyle(fontSize = 26.sp, fontWeight = FontWeight.Bold)).size.width.toDp() +
+                measurer.measure(zh(title(kept)), androidx.compose.ui.text.TextStyle(fontSize = 26.sp, fontWeight = FontWeight.Bold)).size.width.toDp() +
                     if (icon != null) 32.dp else 0.dp
             }
             val words = with(density) {

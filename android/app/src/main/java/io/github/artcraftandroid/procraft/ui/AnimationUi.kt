@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -293,7 +292,7 @@ private fun frameLabel(vm: CanvasViewModel, slot: Int, frame: Int): String {
     val played = vm.playedSlots
     if (slot !in played) return if (frame == 0) "Background" else "Foreground"
     val first = played.firstOrNull()?.let { vm.frameSlots.getOrNull(it) } ?: 0
-    return "Frame ${frame - first + 1}"
+    return "第 ${frame - first + 1} 帧"
 }
 
 /** A panel standing on the bar, its arrow pointing down at [arrowX] from its left edge. */
@@ -375,7 +374,7 @@ private fun ColumnScope.OnionColorsPage(vm: CanvasViewModel, onBack: () -> Unit)
     // the back button at the panel's very edge
     Row(Modifier.offset(x = (-8).dp).fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.SlideValue, modifier = Modifier.requiredSize(34.dp))
+            Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = Pc.SlideValue, modifier = Modifier.requiredSize(34.dp))
         }
         Text("Colors", color = Pc.PanelTitle, fontSize = 23.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
         Text(

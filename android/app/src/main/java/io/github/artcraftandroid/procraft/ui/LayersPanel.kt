@@ -40,7 +40,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -247,7 +246,7 @@ fun LayersPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier, 
                     Modifier.padding(top = 12.dp).size(40.dp, 41.dp).clickable { if (!asks) vm.addLayer() else addMenu = true },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(PcIcons.PlusMedium, contentDescription = "New layer", tint = Pc.PanelGlyph, modifier = Modifier.requiredSize(41.dp))
+                    Icon(PcIcons.PlusMedium, contentDescription = zh("New layer"), tint = Pc.PanelGlyph, modifier = Modifier.requiredSize(41.dp))
                     NewLayerMenu(addMenu && asks, kinds, filters.isNotEmpty(), vm, onDismiss = { addMenu = false }, onFilters = { filterList = true })
                 }
                 if (filterList) {
@@ -807,7 +806,7 @@ internal fun PanelHeader(
 private fun LockedName(l: LayerInfo, ink: Color, name: @Composable (Color, Modifier) -> Unit, modifier: Modifier) {
     Box(modifier, contentAlignment = Alignment.CenterStart) {
         // the padlock's glyph ends 12 short of the name
-        if (l.locked) Icon(PcIcons.LockRow, contentDescription = "Locked", tint = ink, modifier = Modifier.offset(x = 3.dp).size(17.dp))
+        if (l.locked) Icon(PcIcons.LockRow, contentDescription = zh("Locked"), tint = ink, modifier = Modifier.offset(x = 3.dp).size(17.dp))
         name(ink, Modifier.padding(start = 29.dp, end = 6.dp))
     }
 }
@@ -963,7 +962,7 @@ private fun LayerRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val ink = if (selected || l.picked) Color.White else Pc.PanelTitle
-        if (l.clipped) Icon(PcIcons.Clip, contentDescription = "Clipped", tint = ink, modifier = Modifier.size(16.dp))
+        if (l.clipped) Icon(PcIcons.Clip, contentDescription = zh("Clipped"), tint = ink, modifier = Modifier.size(16.dp))
         // a mask's thumbnail and its layer's join into one, rounded only at the outer corners
         val corner = 4.dp
         val thumbShape = when {
@@ -981,7 +980,7 @@ private fun LayerRow(
         // drawing assist is on for, a private one, a model's layer shared by its texture set's meshes
         val tag = when {
             l.reference && l.assisted -> "Assisted Reference"
-            l.reference -> subtitle?.let { "$it Reference" } ?: "Reference"
+            l.reference -> subtitle?.let { "$it 参考" } ?: "参考"
             subtitle != null -> subtitle
             l.assisted -> "Assisted"
             l.private -> "Private"
@@ -1000,7 +999,7 @@ private fun LayerRow(
             Spacer(Modifier.width(10.dp))
             Box(Modifier.width(12.dp).height(47.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.requiredSize(44.dp, 47.dp).clickable(onClick = onCube), contentAlignment = Alignment.Center) {
-                    Icon(PcIcons.Tab3D, contentDescription = "Channels", tint = if (cubeLit) Pc.Accent else ink, modifier = Modifier.requiredSize(48.dp))
+                    Icon(PcIcons.Tab3D, contentDescription = zh("Channels"), tint = if (cubeLit) Pc.Accent else ink, modifier = Modifier.requiredSize(48.dp))
                 }
             }
         }
@@ -1557,7 +1556,7 @@ private fun SubmeshRow(vm: CanvasViewModel, index: Int, name: String, open: Bool
             vm.submeshThumbnails[index]?.let { Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(4.dp)) }
         }
         Text(name, color = Pc.PanelTitle, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 29.dp, end = 6.dp))
-        if (locked) Icon(PcIcons.PageLocked, contentDescription = "Locked", tint = Pc.PanelTitle, modifier = Modifier.size(16.dp))
+        if (locked) Icon(PcIcons.PageLocked, contentDescription = zh("Locked"), tint = Pc.PanelTitle, modifier = Modifier.size(16.dp))
         Box(Modifier.offset(x = 8.dp).size(44.dp, 51.dp).clickable { vm.openSubmesh(index) }, contentAlignment = Alignment.Center) {
             Icon(if (open) PcIcons.ChevronDown else PcIcons.ChevronRight, contentDescription = if (open) "Close" else "Open", tint = Pc.PanelTitle, modifier = Modifier.size(16.dp))
         }

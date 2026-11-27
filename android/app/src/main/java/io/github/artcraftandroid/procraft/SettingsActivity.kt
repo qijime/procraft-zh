@@ -24,7 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -53,6 +52,7 @@ import io.github.artcraftandroid.procraft.canvas.wideColorByDefault
 import io.github.artcraftandroid.procraft.ui.MenuPlace
 import io.github.artcraftandroid.procraft.ui.Pc
 import io.github.artcraftandroid.procraft.ui.Switch
+import io.github.artcraftandroid.procraft.ui.Text
 import io.github.artcraftandroid.procraft.ui.fittedInterfaceSize
 import io.github.artcraftandroid.procraft.ui.kineticVerticalScroll
 import io.github.artcraftandroid.procraft.ui.rememberScrollEdges

@@ -252,7 +252,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         get() = messageText
         set(text) {
             if (text != null) messagesGiven++
-            messageText = text
+            messageText = text?.let { io.github.artcraftandroid.procraft.ui.zh(it) }
         }
     private var artworkDir: File? = null
 
@@ -5418,7 +5418,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 return null
             }
             // frames left in their place, not left out silently
-            if (t.unread > 0) showNotice("${t.unread} frames of the time-lapse can't be read on this device: the one before each shows in its place.", warning = true)
+            if (t.unread > 0) showNotice("缩时记录中有 ${t.unread} 帧在这台设备上读不出来：每一帧都由前一帧顶替显示。", warning = true)
             // a copy for the folder a plugin keeps them in, if one does
             plugins.videoExported(made.path, s.name())
             // full, then the check drawn in it before the card goes
@@ -6697,7 +6697,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** [notice] told: what went wrong with an OK, what came in passing by under the top bar. */
     private fun tellImport(notice: Pair<String?, String>) {
         val (title, text) = notice
-        if (title != null) importTrouble = title to text else message = text
+        val ui = io.github.artcraftandroid.procraft.ui
+        if (title != null) importTrouble = ui.zh(title) to ui.zh(text) else message = text
     }
 
     /** What a brush file's reading has to say once a plugin's brush engine has had it, if anything. */
@@ -8342,7 +8343,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun showNotice(text: String, warning: Boolean = false, kind: io.github.artcraftandroid.procraft.core.NoticeKind = io.github.artcraftandroid.procraft.core.NoticeKind.PROBLEM) {
         if (kind != io.github.artcraftandroid.procraft.core.NoticeKind.PROBLEM && kind !in io.github.artcraftandroid.procraft.ui.Pc.noticesShown) return
-        notice = Notice(text, ++notices, warning)
+        notice = Notice(io.github.artcraftandroid.procraft.ui.zh(text), ++notices, warning)
     }
 
     /** Shows [text], the notice of something done (copied, cleared, applied, switched on), unless a plugin hides those. */

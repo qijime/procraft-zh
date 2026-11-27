@@ -6,7 +6,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -168,7 +167,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     // its glyph is drawn wider than it is tall: 50 units shown 36.7 by 32
                     androidx.compose.foundation.Image(
                         androidx.compose.ui.graphics.vector.rememberVectorPainter(PcIcons.FullScreen),
-                        contentDescription = "Show the interface",
+                        contentDescription = zh("Show the interface"),
                         contentScale = androidx.compose.ui.layout.ContentScale.FillBounds,
                         colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Pc.SideGlyph),
                         modifier = Modifier.offset(y = 0.3.dp).requiredSize(36.7.dp, 32.dp),
@@ -646,14 +645,14 @@ private fun BlockedDialog(vm: CanvasViewModel) {
         },
         message = { (w, l) ->
             when (w) {
-                CanvasViewModel.Blocked.LOCKED -> "“${l.name}” can't be changed while it is locked."
+                CanvasViewModel.Blocked.LOCKED -> "“${l.name}”已锁定，无法更改。"
                 CanvasViewModel.Blocked.HIDDEN, CanvasViewModel.Blocked.GROUP_HIDDEN -> hiddenMessage(l.name, vm.blockedBy)
-                CanvasViewModel.Blocked.EMPTY_GROUP -> "“${l.name}” holds no layers to change."
-                CanvasViewModel.Blocked.GROUP -> "“${l.name}” is a group: choose one of the layers in it."
-                CanvasViewModel.Blocked.SEVERAL -> "This works on one layer at a time: choose just one."
-                CanvasViewModel.Blocked.MESH_HIDDEN -> "“${vm.meantMeshName()}” can't be painted while it is hidden."
-                CanvasViewModel.Blocked.MESH_LOCKED -> "“${vm.meantMeshName()}” can't be painted while it is locked."
-                CanvasViewModel.Blocked.ALPHA_LOCKED -> "“${l.name}” can't be liquified while its alpha is locked."
+                CanvasViewModel.Blocked.EMPTY_GROUP -> "“${l.name}”里没有可更改的图层。"
+                CanvasViewModel.Blocked.GROUP -> "“${l.name}”是组：请选择组里的一个图层。"
+                CanvasViewModel.Blocked.SEVERAL -> "这一操作一次只对一个图层生效：请只选一个。"
+                CanvasViewModel.Blocked.MESH_HIDDEN -> "“${vm.meantMeshName()}”已隐藏，无法绘画。"
+                CanvasViewModel.Blocked.MESH_LOCKED -> "“${vm.meantMeshName()}”已锁定，无法绘画。"
+                CanvasViewModel.Blocked.ALPHA_LOCKED -> "“${l.name}”的透明度已锁定，无法液化。"
             }
         },
         action = "Open Layers",
@@ -677,12 +676,12 @@ private fun BlockedDialog(vm: CanvasViewModel) {
 
 /** Why layer or group [name], which would hide a change, takes none, by what hides it ([by]). */
 private fun hiddenMessage(name: String, by: io.github.artcraftandroid.procraft.core.HiddenBy?): String =
-    "“$name” can't be changed while " + when (by) {
-        io.github.artcraftandroid.procraft.core.HiddenBy.MASK_LAYER -> "its layer is hidden."
-        io.github.artcraftandroid.procraft.core.HiddenBy.GROUP -> "its group is hidden."
-        io.github.artcraftandroid.procraft.core.HiddenBy.INSIDE -> "a layer in it is hidden."
-        io.github.artcraftandroid.procraft.core.HiddenBy.SOLO -> "another layer is shown alone."
-        io.github.artcraftandroid.procraft.core.HiddenBy.ITSELF, null -> "it is hidden."
+    when (by) {
+        io.github.artcraftandroid.procraft.core.HiddenBy.MASK_LAYER -> "所在图层已隐藏，“$name”无法更改。"
+        io.github.artcraftandroid.procraft.core.HiddenBy.GROUP -> "所在组已隐藏，“$name”无法更改。"
+        io.github.artcraftandroid.procraft.core.HiddenBy.INSIDE -> "组内有图层已隐藏，“$name”无法更改。"
+        io.github.artcraftandroid.procraft.core.HiddenBy.SOLO -> "另一个图层正在单独显示，“$name”无法更改。"
+        io.github.artcraftandroid.procraft.core.HiddenBy.ITSELF, null -> "“$name”已隐藏，无法更改。"
     }
 
 /**
@@ -708,7 +707,7 @@ internal fun SharedLayerAlert(vm: CanvasViewModel) {
     Alert(
         vm.deletingShared,
         title = { "Delete shared layer?" },
-        message = { "“${it.name}” is on every mesh of this texture set." },
+        message = { "“${it.name}”出现在这个纹理集的每个网格上。" },
         action = "Delete",
         onCancel = { vm.deletingShared = null },
         onAction = {

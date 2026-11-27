@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -796,7 +795,7 @@ private fun StudioPad(vm: CanvasViewModel, modifier: Modifier) {
             }
             Spacer(Modifier.width(13.dp))
             Box(Modifier.size(44.dp).clip(CircleShape).background(StudioDone).tap { vm.closeStudio(keep = true) }, contentAlignment = Alignment.Center) {
-                Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color.White, modifier = Modifier.requiredSize(40.dp))
+                Icon(PcIcons.DoneTick, contentDescription = zh("Done"), tint = Color.White, modifier = Modifier.requiredSize(40.dp))
             }
         }
     }
@@ -1012,7 +1011,7 @@ private fun AboutBrush(vm: CanvasViewModel) {
                 }
             }
             Spacer(Modifier.height(21.dp))
-            Text("Made by ${about?.author?.takeIf { it.isNotBlank() } ?: "ProCraft"}", color = AboutName, fontSize = 20.sp, maxLines = 1)
+            Text("作者 ${about?.author?.takeIf { it.isNotBlank() } ?: "ProCraft"}", color = AboutName, fontSize = 20.sp, maxLines = 1)
             Spacer(Modifier.height(25.dp))
             // the signature in grey, whatever its own colour
             about?.signature?.let {
@@ -1045,7 +1044,7 @@ private fun AboutBrush(vm: CanvasViewModel) {
                     val day = java.util.Date(made * 1000)
                     val at = java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT).format(day) + ", " +
                         java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(day)
-                    Text("Last reset point: $at", color = AboutRowInk, fontSize = 13.sp, maxLines = 1)
+                    Text("上一个重置点：$at", color = AboutRowInk, fontSize = 13.sp, maxLines = 1)
                 }
             }
         }
@@ -1531,7 +1530,7 @@ private fun KeypadTilt(extras: KeypadExtras) {
 private fun KeypadKey(label: String, width: Dp, height: Dp = 66.dp, onClick: () -> Unit) {
     Box(Modifier.size(width, height).clip(RoundedCornerShape(12.dp)).background(KeypadKey).tap(onClick = onClick), contentAlignment = Alignment.Center) {
         if (label == "⌫") {
-            Icon(PcIcons.Backspace, contentDescription = "Back space", tint = KeypadInk, modifier = Modifier.size(26.dp))
+            Icon(PcIcons.Backspace, contentDescription = zh("Back space"), tint = KeypadInk, modifier = Modifier.size(26.dp))
         } else {
             Text(label, color = KeypadInk, fontSize = 29.sp)
         }

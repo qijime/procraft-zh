@@ -41,7 +41,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -799,8 +798,8 @@ fun GalleryScreen(vm: CanvasViewModel) {
     )
     Alert(
         deletingStack,
-        title = { st -> "Delete “${st.name}”?" },
-        message = { st -> "Its ${st.artworks.size} artworks go with it. This can't be undone." },
+        title = { st -> "删除“${st.name}”？" },
+        message = { st -> "其中 ${st.artworks.size} 件作品会一起删除。此操作无法撤销。" },
         action = "Delete",
         icon = PcIcons.Trash,
         onCancel = { deletingStack = null },
@@ -811,8 +810,8 @@ fun GalleryScreen(vm: CanvasViewModel) {
     )
     Alert(
         deleting,
-        title = { a -> "Delete “${a.name}”?" },
-        message = { "This can't be undone." },
+        title = { a -> "删除“${a.name}”？" },
+        message = { "此操作无法撤销。" },
         action = "Delete",
         icon = PcIcons.Trash,
         onCancel = { deleting = null },
@@ -902,7 +901,7 @@ private fun GalleryHeader(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
-                        Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = ink, modifier = Modifier.size(28.dp))
+                        Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = ink, modifier = Modifier.size(28.dp))
                     }
                     GalleryTitle(name, ink, fit, Modifier)
                 }
@@ -937,7 +936,7 @@ private fun GalleryHeader(
             }
             Box(Modifier.padding(start = 12.dp).size(44.dp, 45.dp).clickable(onClick = onNew), contentAlignment = Alignment.Center) {
                 Box(Modifier.size(42.dp).clip(CircleShape).background(Pc.Capsule).border(1.dp, Pc.CapsuleEdge, CircleShape))
-                Icon(PcIcons.Add, contentDescription = "New canvas", tint = Pc.GalleryText, modifier = Modifier.requiredSize(40.dp))
+                Icon(PcIcons.Add, contentDescription = zh("New canvas"), tint = Pc.GalleryText, modifier = Modifier.requiredSize(40.dp))
             }
         }
     }
@@ -1012,7 +1011,7 @@ private fun SelectHeader(
                 }
             }
             Box(Modifier.padding(start = 13.dp).size(44.dp, 45.dp).clip(CircleShape).background(Pc.tinted(Color(0xFF0190FF))).clickable(onClick = onDone), contentAlignment = Alignment.Center) {
-                Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color.White, modifier = Modifier.requiredSize(40.dp))
+                Icon(PcIcons.DoneTick, contentDescription = zh("Done"), tint = Color.White, modifier = Modifier.requiredSize(40.dp))
             }
         }
     }
@@ -1531,7 +1530,7 @@ private fun StackCell(
             Thumbnail(top, version, chosen, wash = wash)
         }
         Text(s.name, color = if (chosen == true) Color.White else Pc.GalleryText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 12.dp))
-        Text("${s.artworks.size} artworks", color = Pc.GallerySize, fontSize = 10.sp)
+        Text("${s.artworks.size} 件作品", color = Pc.GallerySize, fontSize = 10.sp)
     }
 }
 
@@ -1668,7 +1667,7 @@ private fun ArtworkPreview(list: List<Artwork>, version: Int, start: Int, playin
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.size(23.5.dp).clip(CircleShape).background(PreviewClose), contentAlignment = Alignment.Center) {
-                        Icon(PcIcons.Cross, contentDescription = "Close", tint = Color.Black, modifier = Modifier.size(15.dp))
+                        Icon(PcIcons.Cross, contentDescription = zh("Close"), tint = Color.Black, modifier = Modifier.size(15.dp))
                     }
                 }
                 PreviewArrow(left = true, Modifier.align(Alignment.CenterStart)) { if (index > 0) index-- }
@@ -1858,7 +1857,7 @@ private fun Thumbnail(a: Artwork, version: Int, chosen: Boolean? = null, wash: B
                     .then(if (chosen) Modifier else Modifier.border(1.dp, Color(0xFFCCCCCC), CircleShape)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (chosen) Icon(PcIcons.MenuTick, contentDescription = "Picked", tint = Color.White, modifier = Modifier.size(10.dp))
+                if (chosen) Icon(PcIcons.MenuTick, contentDescription = zh("Picked"), tint = Color.White, modifier = Modifier.size(10.dp))
             }
         }
     }
@@ -2029,7 +2028,7 @@ private fun AboutApp(onRecover: () -> Unit, onShareLog: () -> Unit, onClose: () 
     val version = remember {
         runCatching {
             val info = context.packageManager.getPackageInfo(context.packageName, 0)
-            "Version ${info.versionName} Build ${androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info)}"
+            "版本 ${info.versionName} 构建号 ${androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info)}"
         }.getOrDefault("")
     }
     Box(Modifier.fillMaxSize().background(AboutVeil).pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }) {

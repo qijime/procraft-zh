@@ -16,6 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import java.io.File
 import java.util.concurrent.Executors
+import io.github.artcraftandroid.procraft.ui.zh
 
 /**
  * The share sheet's "Save to Gallery": exported pictures and videos written into the device's
@@ -31,7 +32,7 @@ class SaveToGalleryActivity : ComponentActivity() {
         if (granted) {
             save()
         } else {
-            Toast.makeText(applicationContext, "Couldn't save to Gallery without storage access", Toast.LENGTH_LONG).show()
+            Toast.makeText(applicationContext, zh("Couldn't save to Gallery without storage access"), Toast.LENGTH_LONG).show()
             finish()
         }
     }
@@ -63,10 +64,10 @@ class SaveToGalleryActivity : ComponentActivity() {
             }
             runOnUiThread {
                 val text = when {
-                    saved == files.size && saved == 1 -> "Saved to Gallery"
-                    saved == files.size -> "$saved saved to Gallery"
-                    saved == 0 -> "Couldn't save to Gallery"
-                    else -> "Saved $saved of ${files.size} to Gallery"
+                    saved == files.size && saved == 1 -> zh("Saved to Gallery")
+                    saved == files.size -> "已保存 $saved 个到图库"
+                    saved == 0 -> zh("Couldn't save to Gallery")
+                    else -> "已保存 $saved 个，共 ${files.size} 个到图库"
                 }
                 Toast.makeText(app, text, if (saved == files.size) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
                 finish()

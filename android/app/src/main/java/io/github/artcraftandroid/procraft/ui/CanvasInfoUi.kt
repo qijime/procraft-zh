@@ -32,7 +32,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -223,7 +222,7 @@ fun CanvasInfo(vm: CanvasViewModel) {
             }
             Spacer(Modifier.width(13.dp))
             Box(Modifier.size(44.dp, 45.dp).clip(CircleShape).background(DoneBlue).clickable { done() }, contentAlignment = Alignment.Center) {
-                Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color.White, modifier = Modifier.requiredSize(40.dp))
+                Icon(PcIcons.DoneTick, contentDescription = zh("Done"), tint = Color.White, modifier = Modifier.requiredSize(40.dp))
             }
         }
         Column(Modifier.padding(start = if (wide) WideContentStart else 105.dp, end = if (wide) WideContentEnd else 24.dp, top = 100.dp).kineticVerticalScroll(rememberScrollState())) {
@@ -255,7 +254,7 @@ fun CanvasInfo(vm: CanvasViewModel) {
                         if (sets.isEmpty()) {
                             listOf("Layers used" to "${l.used}", "Layers available" to "${(l.maximum.toInt() - l.used.toInt()).coerceAtLeast(0)}")
                         } else {
-                            sets.map { it.name to "${it.used} of ${it.maximum}" }
+                            sets.map { it.name to "已用 ${it.used} / ${it.maximum}" }
                         },
                     )
                     Spacer(Modifier.height(21.dp))
@@ -365,11 +364,11 @@ private fun AboutCard(photo: ImageBitmap?, author: String, onAuthor: (String) ->
             Modifier.align(Alignment.TopCenter).padding(top = 30.dp).size(97.dp).clip(CircleShape).background(PhotoFill).clickable(onClick = onPhoto),
             contentAlignment = Alignment.Center,
         ) {
-            if (photo != null) Image(photo, contentDescription = "Author photo", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            else Icon(PcIcons.Person, contentDescription = "Add a photo", tint = PhotoGlyph, modifier = Modifier.size(48.dp))
+            if (photo != null) Image(photo, contentDescription = zh("Author photo"), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            else Icon(PcIcons.Person, contentDescription = zh("Add a photo"), tint = PhotoGlyph, modifier = Modifier.size(48.dp))
         }
         Row(Modifier.align(Alignment.TopCenter).padding(top = 146.dp), verticalAlignment = Alignment.Bottom) {
-            Text("Made by ", color = Ink, fontSize = 21.sp)
+            Text("作者 ", color = Ink, fontSize = 21.sp)
             Box {
                 if (author.isEmpty()) Text("Name", color = Placeholder, fontSize = 21.sp)
                 BasicTextField(
@@ -413,7 +412,7 @@ private fun AboutCard(photo: ImageBitmap?, author: String, onAuthor: (String) ->
             Text("Sign here", color = SignInk, fontSize = 11.sp, modifier = Modifier.offset(x = 50.dp, y = 90.dp))
             // always there, at the line's end
             Box(Modifier.offset(x = 330.dp, y = 58.dp).size(22.dp).clip(CircleShape).background(SignClear).clickable { signature.clear() }, contentAlignment = Alignment.Center) {
-                Icon(PcIcons.Cross, contentDescription = "Clear the signature", tint = CardFill, modifier = Modifier.size(14.dp))
+                Icon(PcIcons.Cross, contentDescription = zh("Clear the signature"), tint = CardFill, modifier = Modifier.size(14.dp))
             }
         }
     }

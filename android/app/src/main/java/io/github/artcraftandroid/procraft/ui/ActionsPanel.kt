@@ -31,7 +31,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -335,7 +334,7 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
         )
         else -> listOf(
             listOf(
-                Act("About ProCraft") { dialog = "ProCraft" to "Version ${versionName(context)}" },
+                Act("About ProCraft") { dialog = "ProCraft" to "版本 ${versionName(context)}" },
                 Act("Licences") { dialog = "Licences" to licences(context) },
             ),
             listOf(
@@ -584,7 +583,7 @@ private fun CursorPage(vm: CanvasViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     Row(Modifier.padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
+            Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
         }
         Text("Advanced cursor", color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
@@ -621,7 +620,7 @@ private fun PenButtonsPage(vm: CanvasViewModel, onBack: () -> Unit) {
     }
     Row(Modifier.padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable { if (second != null) picking = null else onBack() }, contentAlignment = Alignment.Center) {
-            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
+            Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
         }
         Text(title, color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
@@ -667,7 +666,7 @@ private fun PluginsPage(vm: CanvasViewModel, onBack: () -> Unit) {
     }
     Row(Modifier.fillMaxWidth().padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
+            Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
         }
         Text("Plugins", color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
         Box(Modifier.height(34.dp).clickable { importer.launch(arrayOf("*/*")) }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
@@ -765,7 +764,7 @@ private fun PluginsPage(vm: CanvasViewModel, onBack: () -> Unit) {
     Alert(
         removing,
         title = { "Remove this plugin?" },
-        message = { "“${it.name}” goes, and its settings with it." },
+        message = { "“${it.name}”会被移除，它的设置一起消失。" },
         action = "Remove",
         icon = PcIcons.Trash,
         onCancel = { removing = null },
@@ -1228,7 +1227,7 @@ private fun PressurePage(vm: CanvasViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     Row(Modifier.padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
+            Icon(PcIcons.ChevronLeft, contentDescription = zh("Back"), tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
         }
         Text("Pressure & Smoothing", color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
@@ -1447,7 +1446,7 @@ internal fun shareFiles(context: Context, files: List<File>, mime: String) {
 }
 
 /** What is said when the log couldn't be made ready to share (the storage full, say). */
-internal const val LOG_NOT_READY = "The log couldn't be made ready to share."
+internal val LOG_NOT_READY: String = zh("The log couldn't be made ready to share.")
 
 /**
  * The app's log made ready to share (off the main thread, in [scope]) and offered through the share
