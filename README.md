@@ -82,13 +82,16 @@
 
 ### 下载与安装
 
-APK 由本仓库的 GitHub Actions 编译，不用自己搭环境：
+已经编好的 APK 在 [Releases › ProCraft 简体中文版 v0.0.8-beta](https://github.com/qijime/procraft-zh/releases/tag/zh-v0.0.8-beta)：
 
-1. 打开 [Actions › Android 简体中文 APK](https://github.com/qijime/procraft-zh/actions/workflows/android-zh.yml)，选最新一次绿色的 run。
-2. 页面底部 **Artifacts** 里下 `procraft-zh-apk.zip`，解开是 `procraft-zh-<版本>-android-arm64.apk`。
-3. 传到平板上装。需要 Android 8（API 26）以上。
+- `procraft-zh-0.0.8-beta-android-arm64-v8a.apk`（33.0 MB，SHA-256 `38e7b4db…d2d826`）
+- 需要 Android 8（API 26）以上、arm64 设备
+- 装之前先卸掉官方版：这个 APK 用 debug 签名，和上游的正式签名不同，**不能覆盖安装**
 
-装之前先卸掉官方版：这个 APK 用 debug 签名，和上游的正式签名不同，**不能覆盖安装**，只能卸载重装或两个并存（包名相同，所以默认是覆盖失败，不是并存）。
+想自己从源码出包，用本仓库的 workflow：
+
+1. 打开 [Actions › Android 简体中文 APK](https://github.com/qijime/procraft-zh/actions/workflows/android-zh.yml)，点 **Run workflow**，约 11 分钟。
+2. 跑完页面底部 **Artifacts** 里有 `procraft-zh-apk.zip`，解开是 `procraft-zh-<版本>-android-arm64-v8a.apk`。
 
 自己本地编译见下面的 [自己编译](#自己编译)。
 
