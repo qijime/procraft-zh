@@ -78,15 +78,17 @@
 - 一句话模板也按中文语序重写过，例如 `“图层名”已锁定，无法更改。`、`删除“作品名”？`。
 - 中文字距单独调过：上游正文用的是 `letterSpacing = -0.045em`（给 Inter 拉丁字母收紧用的），汉字在这个间距下会挤在一起，所以含中文的文本自动换成 `+0.02em`。
 
-**故意保留英文的部分**：色彩空间名（`sRGB IEC61966-2.1`、`Display P3`）、色彩通道名 `Alpha`、笔刷作者的笔刷专名（`Yarra`、`Sea Cadet` 等数百条，属于产品数据而非界面文案）、字体族名（`Roboto Condensed` 等）、日志正文、以及输入框里用户自己敲的字。
+- 393 个笔刷名也译了：`Pangolin`→穿山甲、`Soft Brush`→软笔刷、`HB Pencil`→HB 铅笔、`Yarra`→雅拉……笔刷库搜索同时认中英文，输 `soft` 和 `软笔刷` 都能找到 Soft Brush。
+
+**故意保留英文的部分**：色彩空间名（`sRGB IEC61966-2.1`、`Display P3`）、色彩通道名 `Alpha`、字体族名（`Roboto Condensed` 等）、日志正文、以及输入框里用户自己敲的字。
 
 ### 下载与安装
 
-已经编好的 APK 在 [Releases › ProCraft 简体中文版 v0.0.8-beta](https://github.com/qijime/procraft-zh/releases/tag/zh-v0.0.8-beta)：
+已经编好的 APK 在 [Releases › ProCraft 简体中文版 v0.0.8-beta.2](https://github.com/qijime/procraft-zh/releases/tag/zh-v0.0.8-beta.2)：
 
-- `procraft-zh-0.0.8-beta-android-arm64-v8a.apk`（33.0 MB，SHA-256 `38e7b4db…d2d826`）
+- `procraft-zh-0.0.8-beta-android-arm64-v8a.apk`（33.1 MB，SHA-256 `75ebd4b8…5df9423a`）
 - 需要 Android 8（API 26）以上、arm64 设备
-- 装之前先卸掉官方版：这个 APK 用 debug 签名，和上游的正式签名不同，**不能覆盖安装**
+- 装之前先卸掉官方版或旧汉化版：这个 APK 用 debug 签名，和上游的正式签名不同，**不能覆盖安装**
 
 想自己从源码出包，用本仓库的 workflow：
 
