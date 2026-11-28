@@ -226,7 +226,16 @@ private fun LibrarySearch(query: String, onQuery: (String) -> Unit, onFocus: (Bo
  */
 @Composable
 private fun SearchResults(vm: CanvasViewModel, query: String, onPick: (BrushInfo) -> Unit) {
-    val found = if (query.isBlank()) emptyList() else vm.brushSets.flatMap { it.brushes }.filter { it.name.contains(query.trim(), ignoreCase = true) }
+    // the names are shown in Chinese, so a search finds a brush by the name on screen as well as by
+    // the one it is stored under — typing "软笔刷" and "soft" both reach Soft Brush
+    val wanted = query.trim()
+    val found = if (wanted.isBlank()) {
+        emptyList()
+    } else {
+        vm.brushSets.flatMap { it.brushes }.filter { brush ->
+            brush.name.contains(wanted, ignoreCase = true) || zh(brush.name).contains(wanted, ignoreCase = true)
+        }
+    }
     val tints = remember(vm.colorRgb(), vm.pluginLooks) { vm.previewTints() }
     if (found.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(top = 24.dp), contentAlignment = Alignment.TopCenter) {

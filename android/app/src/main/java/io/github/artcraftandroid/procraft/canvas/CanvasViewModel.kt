@@ -5254,10 +5254,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (panel == Panel.BRUSHES) panel = Panel.NONE
         showDone(
             when (target) {
-                ToolKind.PAINT -> "Painting"
-                ToolKind.SMUDGE -> "Smudging"
-                ToolKind.ERASE -> "Erasing"
-            } + " with the current brush",
+                ToolKind.PAINT -> "用当前笔刷绘画"
+                ToolKind.SMUDGE -> "用当前笔刷涂抹"
+                ToolKind.ERASE -> "用当前笔刷擦除"
+            },
         )
     }
 
