@@ -5,6 +5,11 @@
 <h1 align="center">ProCraft</h1>
 
 <p align="center">
+  <b>本仓库是 <a href="https://github.com/artcraft-android/procraft">artcraft-android/procraft</a> 的简体中文汉化分支：Android 界面已全部译成中文，其余平台与上游一致。</b><br>
+  <a href="#中文说明">中文说明</a> · <a href="docs/LOCALIZATION-zh.md">汉化实现细节</a> · <a href="https://github.com/qijime/procraft-zh/releases">下载汉化版 APK</a>
+</p>
+
+<p align="center">
   <b>An open-source painting app for Android tablets, Windows and Linux, with its own Rust engine and GPU renderer: a Kotlin/Jetpack Compose UI on Android, the same interface in egui on the desktop.</b><br>
   Pressure-sensitive brushes, layers with blend modes, adjustments, selection and transform, animation and 3D painting, written from scratch.
 </p>
@@ -55,6 +60,42 @@
   <br>
   <sub>The canvas: the tools along the top, size and opacity in the sidebar, the whole screen for the painting.</sub>
 </p>
+
+<br>
+
+## 中文说明
+
+### 这是什么
+
+[ProCraft](https://github.com/artcraft-android/procraft) 是一款开源的绘画软件：Android 平板、Windows、Linux 都有，iPad 也有测试版。它有自己的 Rust 引擎和 wgpu 渲染器，Android 界面是 Kotlin + Jetpack Compose，桌面端是 egui。功能包括压感笔刷、带混合模式的图层、调整、选区与变形、动画和 3D 绘画，全部从零写起。
+
+这个分支只做一件事：**把 Android 界面译成简体中文**。引擎、渲染、文件格式、功能逻辑一行没动，所以上游能打开的作品这里一样能打开，反过来也一样。
+
+### 汉化范围
+
+- 界面文案 **1458 条**，覆盖工具栏、图层面板、笔刷库、笔刷工作室、调色板、调整面板、变换与选区、动画与缩时视频、参考窗口、3D 材质、插件、设置页、关于页、各类提示与确认对话框。
+- 标签、图标说明（`contentDescription`）、Toast 提示、通知条（`showNotice`）、导入失败对话框、系统键盘快捷键列表，一并译了。
+- 一句话模板也按中文语序重写过，例如 `“图层名”已锁定，无法更改。`、`删除“作品名”？`。
+- 中文字距单独调过：上游正文用的是 `letterSpacing = -0.045em`（给 Inter 拉丁字母收紧用的），汉字在这个间距下会挤在一起，所以含中文的文本自动换成 `+0.02em`。
+
+**故意保留英文的部分**：色彩空间名（`sRGB IEC61966-2.1`、`Display P3`）、色彩通道名 `Alpha`、笔刷作者的笔刷专名（`Yarra`、`Sea Cadet` 等数百条，属于产品数据而非界面文案）、字体族名（`Roboto Condensed` 等）、日志正文、以及输入框里用户自己敲的字。
+
+### 下载与安装
+
+到 [Releases](https://github.com/qijime/procraft-zh/releases) 下最新的 `procraft-<版本>-android-arm64.apk`（64 位 ARM 平板；`legacy-armeabi-v7a` 那个只给老的 32 位平板）。装之前先卸掉官方版，或者确认两边签名不同、可以共存——这个分支默认用 debug 签名，和上游的正式签名不同，**不能覆盖安装**，只能并存或先卸载。
+
+需要 Android 8（API 26）以上。
+
+### 和上游的关系
+
+- 基于上游 `main` 的 `bb30149`（`feat(scroll): share kinetic scrolling across platforms (#426)`）。
+- 全部改动收在一条提交里，改动清单和实现说明见 [docs/LOCALIZATION-zh.md](docs/LOCALIZATION-zh.md)。
+- 上游更新后同步方式：`git remote add upstream https://github.com/artcraft-android/procraft.git`，`git fetch upstream`，`git rebase upstream/main`。上游新增的英文文案会回落成英文显示（词表查不到就原样输出），补词表即可，不用改代码。
+- 想参与上游：[原仓库](https://github.com/artcraft-android/procraft)。这个分支不会提 PR——上游没有 i18n 框架，改动方式（渲染层拦截）是给汉化用的权宜之计，不适合作为上游方案。
+
+### 自己编译
+
+和上游一样，见下面的 [Building Instructions](#building-instructions)。本机或 CI 首次构建单 ABI release 大约 55–85 分钟，之后只改 Kotlin 文案 3–6 分钟。`./gradlew assembleRelease -Pprocraft.abis=arm64-v8a`。
 
 <br>
 
