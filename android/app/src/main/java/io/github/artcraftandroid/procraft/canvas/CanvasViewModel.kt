@@ -6697,8 +6697,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** [notice] told: what went wrong with an OK, what came in passing by under the top bar. */
     private fun tellImport(notice: Pair<String?, String>) {
         val (title, text) = notice
-        val ui = io.github.artcraftandroid.procraft.ui
-        if (title != null) importTrouble = ui.zh(title) to ui.zh(text) else message = text
+        if (title != null) {
+            importTrouble = io.github.artcraftandroid.procraft.ui.zh(title) to io.github.artcraftandroid.procraft.ui.zh(text)
+        } else {
+            message = text
+        }
     }
 
     /** What a brush file's reading has to say once a plugin's brush engine has had it, if anything. */
