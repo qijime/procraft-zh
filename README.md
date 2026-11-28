@@ -82,9 +82,15 @@
 
 ### 下载与安装
 
-到 [Releases](https://github.com/qijime/procraft-zh/releases) 下最新的 `procraft-<版本>-android-arm64.apk`（64 位 ARM 平板；`legacy-armeabi-v7a` 那个只给老的 32 位平板）。装之前先卸掉官方版，或者确认两边签名不同、可以共存——这个分支默认用 debug 签名，和上游的正式签名不同，**不能覆盖安装**，只能并存或先卸载。
+APK 由本仓库的 GitHub Actions 编译，不用自己搭环境：
 
-需要 Android 8（API 26）以上。
+1. 打开 [Actions › Android 简体中文 APK](https://github.com/qijime/procraft-zh/actions/workflows/android-zh.yml)，选最新一次绿色的 run。
+2. 页面底部 **Artifacts** 里下 `procraft-zh-apk.zip`，解开是 `procraft-zh-<版本>-android-arm64.apk`。
+3. 传到平板上装。需要 Android 8（API 26）以上。
+
+装之前先卸掉官方版：这个 APK 用 debug 签名，和上游的正式签名不同，**不能覆盖安装**，只能卸载重装或两个并存（包名相同，所以默认是覆盖失败，不是并存）。
+
+自己本地编译见下面的 [自己编译](#自己编译)。
 
 ### 和上游的关系
 
@@ -95,7 +101,14 @@
 
 ### 自己编译
 
-和上游一样，见下面的 [Building Instructions](#building-instructions)。本机或 CI 首次构建单 ABI release 大约 55–85 分钟，之后只改 Kotlin 文案 3–6 分钟。`./gradlew assembleRelease -Pprocraft.abis=arm64-v8a`。
+和上游一样，见下面的 [Building Instructions](#building-instructions)。需要 JDK 17、Rust 1.99、Android SDK 37 + NDK 29.0.14206865、`cargo-ndk` 4。首次构建单 ABI release 约 55–85 分钟，之后只改 Kotlin 文案 3–6 分钟：
+
+```
+cd android
+./gradlew assembleRelease -Pprocraft.abis=arm64-v8a
+```
+
+产物在 `android/app/build/outputs/apk/release/app-release.apk`。不想搭环境就直接用上面的 Actions。
 
 <br>
 
