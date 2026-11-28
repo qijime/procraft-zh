@@ -54,7 +54,7 @@ Android 侧所有界面文字最终都交给 `androidx.compose.material3.Text` �
 
 相对上游 `main`：
 
-- **新增 3 个文件**：`ui/ZhText.kt`（171 行）、`ui/Zh.kt`（1458 条词表）、`docs/LOCALIZATION-zh.md`（本文）。
+- **新增 3 个文件**：`ui/ZhText.kt`（171 行）、`ui/Zh.kt`（1890 条词表）、`docs/LOCALIZATION-zh.md`（本文）。
 - **修改 42 个文件**：41 个 Kotlin（35 个 import 切换 + 各出口的包装与模板句）+ `res/values/strings.xml`。
 - **`tools/` 下新增一批脚本**，用于生成与自检（见下表）。它们不属于 app，不参与构建；上游仓库本来就有 `tools/`（放图标/打包脚本），所以这些只多出几十 KB。
 
